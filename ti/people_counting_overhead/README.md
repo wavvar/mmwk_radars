@@ -16,7 +16,7 @@ xwr6843/
   itb/                       # Standalone source, headers and library closure
 ```
 
-The exact TI Toolbox version, CCS dependencies, `ITB_ROOT` setup, import flow
+The exact TI Toolbox version, CCS dependencies, `RTB_ROOT` setup, import flow
 and build procedure are documented in [`ti/README.md`](../README.md).
 
 The recommended chirp profile is
@@ -32,6 +32,6 @@ The overhead project retains the following behavior from the TI application.
 
 The application source corresponds to
 `Industrial_and_Personal_Electronics/People_Tracking/Overhead_3D_People_Tracking/src/6843`
-in TI Radar Toolbox 4.30.00.06. The ITB directory contains only the files used
+in TI Radar Toolbox 4.30.00.06. The bundled RTB resource directory contains only the files used
 by this project. It does not include the Toolbox prebuilt demo image or HTML
 documentation.

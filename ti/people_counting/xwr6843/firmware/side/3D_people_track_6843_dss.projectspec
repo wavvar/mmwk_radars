@@ -27,8 +27,8 @@
         -I${TI_MAS_DSPLIB_C64PX_INSTALL_DIR}/packages/ti/dsplib/src/DSP_fft16x16_imre/c64P
         -I${TI_MAS_DSPLIB_C64PX_INSTALL_DIR}/packages/ti/dsplib/src/DSP_fft32x32/c64P
         -I${COM_TI_MAS_DSPLIB_C674X_INSTALL_DIR}/packages
-        -I${ITB_ROOT}/custom_sdk_files/sdk3
-        -I${ITB_ROOT}
+        -I${RTB_ROOT}/custom_sdk_files/sdk3
+        -I${RTB_ROOT}
         -DSOC_XWR68XX
         -DSUBSYS_DSS
         -DPLATFORMES2
@@ -99,8 +99,10 @@
         -DCFAR_LOW_BW"/>
 
         <!-- Project PATH Variables -->
-        <!-- ITB_ROOT is supplied by the build command environment. -->
+        <!-- RTB_ROOT is supplied as a CCS project variable. -->
         
+        <pathVariable name="RTB_ROOT" path="../../itb" scope="project" />
+
         <!-- Project properties -->
         <property name="type" value="rtsc"/>
         <property name="products" value="ti.mathlib.c674x;ti.mas.dsplib.c674x;ti.mas.dsplib.c64Px;com.ti.rtsc.SYSBIOS:6.73.01.01;com.ti.MMWAVE_SDK:03.05.00.04"/>
@@ -122,30 +124,30 @@
         <file path="common/pcount3D_hwres.h" openOnCreation="false" excludeFromBuild="false" action="copy"/>
         
         <!-- DPU/DPC Files -->
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpc/capon3d/src/objectdetection.c" targetDirectory="dss" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/src/radarProcess.c" targetDirectory="dss" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/src/copyTranspose.c" targetDirectory="dss" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpc/capon3d/src/objectdetection.c" targetDirectory="dss" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/src/radarProcess.c" targetDirectory="dss" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/src/copyTranspose.c" targetDirectory="dss" openOnCreation="false" excludeFromBuild="false" action="copy"/>
         <!-- Files needed by Capon DPU -->
         <!-- AoA -->
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_angleEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_DopplerEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_heatmapEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_staticRemoval.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-		<file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_bpmDecoding.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_utils.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_rnEstInv.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_staticHeatMapEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_priv.h" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_angleEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_DopplerEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_heatmapEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_staticRemoval.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+		<file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_bpmDecoding.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_utils.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_rnEstInv.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_staticHeatMapEst.c" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/DoA/CaponBF2D/src/RADARDEMO_aoaEst2DCaponBF_priv.h" targetDirectory="dss/modules/caponBF2D/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
         <!-- CFAR -->
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/detection/CFAR/src/RADARDEMO_detectionCFAR.c" targetDirectory="dss/modules/detection/CFAR/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/detection/CFAR/src/RADARDEMO_detectionCFAR_priv.c" targetDirectory="dss/modules/detection/CFAR/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/detection/CFAR/src/RADARDEMO_detectionCFAR_priv.h" targetDirectory="dss/modules/detection/CFAR/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/detection/CFAR/src/RADARDEMO_detectionCFAR.c" targetDirectory="dss/modules/detection/CFAR/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/detection/CFAR/src/RADARDEMO_detectionCFAR_priv.c" targetDirectory="dss/modules/detection/CFAR/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/detection/CFAR/src/RADARDEMO_detectionCFAR_priv.h" targetDirectory="dss/modules/detection/CFAR/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
         <!-- Utilities -->
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/utilities/cycle_measure.c" targetDirectory="dss/modules/utilities" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/utilities/radarOsal_malloc.c" targetDirectory="dss/modules/utilities" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/utilities/cycle_measure.c" targetDirectory="dss/modules/utilities" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/utilities/radarOsal_malloc.c" targetDirectory="dss/modules/utilities" openOnCreation="false" excludeFromBuild="false" action="copy"/>
         <!-- Post Proc -->
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/postProcessing/matrixFunc/src/MATRIX_cholesky.c" targetDirectory="dss/modules/postProcessing/matrixFunc/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
-        <file path="${ITB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/postProcessing/matrixFunc/src/MATRIX_cholesky_dat.c" targetDirectory="dss/modules/postProcessing/matrixFunc/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/postProcessing/matrixFunc/src/MATRIX_cholesky.c" targetDirectory="dss/modules/postProcessing/matrixFunc/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
+        <file path="${RTB_ROOT}/custom_sdk_files/sdk3/dpu/capon3d/modules/postProcessing/matrixFunc/src/MATRIX_cholesky_dat.c" targetDirectory="dss/modules/postProcessing/matrixFunc/src" openOnCreation="false" excludeFromBuild="false" action="copy"/>
     </project>
 </projectSpec>

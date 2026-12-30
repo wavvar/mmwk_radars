@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 XWR6843 = ROOT / "xwr6843"
 PROJECT = XWR6843 / "firmware" / "side"
-ITB = XWR6843 / "itb"
+RTB = XWR6843 / "itb"
 
 
 def fail(message: str) -> None:
@@ -52,8 +52,8 @@ def check_projects() -> None:
             fail(f"legacy Toolbox path variable remains in {path}")
         if "radar_toolbox_4_30_00_06" in text:
             fail(f"absolute Radar Toolbox path remains in {path}")
-        if "${ITB_ROOT}" not in text:
-            fail(f"ITB_ROOT is not used by {path}")
+        if "${RTB_ROOT}" not in text:
+            fail(f"RTB_ROOT is not used by {path}")
         if 'action="link"' in text:
             fail(f"project sources must be copied into the CCS workspace: {path}")
 
@@ -71,8 +71,8 @@ def check_projects() -> None:
             source = entry.get("path")
             if not source:
                 fail(f"file entry without a path in {path}")
-            if source.startswith("${ITB_ROOT}/"):
-                resolved = ITB / source.removeprefix("${ITB_ROOT}/")
+            if source.startswith("${RTB_ROOT}/"):
+                resolved = RTB / source.removeprefix("${RTB_ROOT}/")
             elif source.startswith("${"):
                 continue
             else:
@@ -83,25 +83,25 @@ def check_projects() -> None:
 
 def check_itb() -> None:
     required = [
-        ITB / "source/ti/common/cplx_types.h",
-        ITB / "source/ti/common/mmwdemo_tlv.h",
-        ITB / "source/ti/common/swpform.h",
-        ITB / "custom_sdk_files/sdk3/dpc/capon3d/src/objectdetection.c",
-        ITB / "custom_sdk_files/sdk3/dpc/objdetrangehwa/src/objdetrangehwa.c",
-        ITB / "custom_sdk_files/sdk3/dpu/capon3d/src/radarProcess.c",
-        ITB / "custom_sdk_files/sdk3/dpu/rangeprochwa/src/rangeprochwa.c",
-        ITB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/src/trackerproc_3d.c",
-        ITB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/src/height_detection.c",
-        ITB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/packages/ti/alg/gtrack/gtrack.h",
-        ITB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/packages/ti/alg/gtrack/lib/libgtrack3D.ae674",
-        ITB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/packages/ti/alg/gtrack/lib/libgtrack3D.aer4f",
+        RTB / "source/ti/common/cplx_types.h",
+        RTB / "source/ti/common/mmwdemo_tlv.h",
+        RTB / "source/ti/common/swpform.h",
+        RTB / "custom_sdk_files/sdk3/dpc/capon3d/src/objectdetection.c",
+        RTB / "custom_sdk_files/sdk3/dpc/objdetrangehwa/src/objdetrangehwa.c",
+        RTB / "custom_sdk_files/sdk3/dpu/capon3d/src/radarProcess.c",
+        RTB / "custom_sdk_files/sdk3/dpu/rangeprochwa/src/rangeprochwa.c",
+        RTB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/src/trackerproc_3d.c",
+        RTB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/src/height_detection.c",
+        RTB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/packages/ti/alg/gtrack/gtrack.h",
+        RTB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/packages/ti/alg/gtrack/lib/libgtrack3D.ae674",
+        RTB / "custom_sdk_files/sdk3/dpu/trackerproc_overhead/packages/ti/alg/gtrack/lib/libgtrack3D.aer4f",
     ]
     for path in required:
         check_file(path)
 
-    for path in ITB.rglob("*"):
+    for path in RTB.rglob("*"):
         if path.is_symlink():
-            fail(f"ITB tree must not contain filesystem symlink: {path}")
+            fail(f"RTB resource tree must not contain filesystem symlink: {path}")
 
 
 def check_chirps() -> None:
