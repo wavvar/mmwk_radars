@@ -1,0 +1,18 @@
+# CCS metadata and generated project outputs
+__pycache__/
+.metadata/
+.settings/
+.ccsproject
+.project
+Debug/
+Release/
+low_bandwidth/
+build/
+*.log
+*.map
+*.out
+*.xe674
+*.xer4f
+*.bin
+*.tmp
+*.crc
