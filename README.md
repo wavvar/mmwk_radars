@@ -1,38 +1,17 @@
 # MMWK TI radar projects
 
-This repository contains standalone TI 6843 people-counting projects that can
-be built without a checkout of TI Radar Toolbox.
+This repository contains standalone TI radar firmware projects and the source
+closures needed to import them into Code Composer Studio.
 
-## Projects
+The main documentation is in [`ti/README.md`](ti/README.md). It records the TI
+Radar Toolbox source version, CCS product dependencies, the `RTB_ROOT` variable
+used by the standalone 6843 projects, and the build steps for the xWR6843 and
+xWRL6432 projects.
 
-- `ti/people_counting` is the wall or side-mount 3D people-tracking project.
-- `ti/people_counting_overhead` is the ceiling or overhead 3D people-tracking
-  project.
+The current projects are:
 
-Each project carries its source, headers, GTRACK libraries, chirp profiles and
-CCS `.projectspec` files. CCS, the TI mmWave SDK, Mathlib, DSPLib and TI
-compilers remain external toolchain dependencies.
-
-## Build
-
-Run the SDK helper from the `mmwk_sdk` repository and point `ITB_ROOT` at the
-project's bundled ITB directory.
-
-```bash
-PROJECT_ROOT="$(realpath ../mmwk_radars/ti/people_counting/xwr6843)"
-ITB_ROOT="$PROJECT_ROOT/itb" \
-  ./scripts/build_radar.sh \
-  --chip xwr6843 \
-  --project-path "$PROJECT_ROOT/firmware/side" \
-  --project-name 3D_people_track_6843 \
-  --layout dual \
-  --config Release \
-  --artifact-dir "$PROJECT_ROOT/build/Release"
-```
-
-The overhead project uses the same command shape with its `firmware/overhead`
-directory and project name `overhead_3d_people_track_6843`.
-
-`ITB_ROOT` is a CCS project variable. The SDK helper binds it for the build and
-restores the project files after the build, so local absolute paths are not
-stored in the source tree.
+- [`ti/people_counting`](ti/people_counting) for wall or side-mounted 6843 tracking.
+- [`ti/people_counting_overhead`](ti/people_counting_overhead) for overhead 6843 tracking and counting.
+- [`ti/out_of_box_6843`](ti/out_of_box_6843) for the 6843AOP Out-of-Box Demo.
+- [`ti/xwrl6432_tracking`](ti/xwrl6432_tracking) for the 6432AOP tracking demo.
+- [`ti/xwrl6432_presence`](ti/xwrl6432_presence) for the 6432AOP motion and presence demo.
