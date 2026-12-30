@@ -9,33 +9,32 @@
 ```text
 xwr6843/
   chirps/                    # 顶部安装配置文件
-  firmware/overhead/        # DSS + MSS projectspec 和应用源码
-  itb/                      # 独立构建所需的 TI 公共文件和算法闭包
+  firmware/overhead/         # DSS + MSS projectspec 和应用源码
+  itb/                       # 随仓库提供的源码、头文件和库闭包
 ```
 
-`itb/` 包含本工程实际使用的 `source/ti/common` 文件、Capon DPC/DPU、Range DPU、tracker runtime、GTRACK 头文件和 6843 的 GTRACK 库。CCS、MMWAVE SDK、Mathlib、DSPLib 和 TI 编译器仍由构建环境提供。
+## 依赖
 
-## 使用 build_radar.sh 构建
+源码基线是 TI Radar Toolbox 4.30.00.06 的
+`Industrial_and_Personal_Electronics/People_Tracking/Overhead_3D_People_Tracking`。
+CCS 中需要安装项目声明的 TI mmWave SDK 03.05.00.04、SYS/BIOS 6.73.01.01、
+TI Mathlib C674x、TI DSPLIB C64Px/C674x、C6000 CGT 8.3.3 和 ARM CGT 16.9.6.LTS。
 
-以下命令从 `mmwk_sdk` 根目录执行。
+工程源码和 ITB 闭包已经在本目录中。CCS 不需要访问 Toolbox 的源码目录，
+但建议保留 TI Radar Toolbox 4.30.00.06 作为配置、调参文档和源版本对照。
 
-`ITB_ROOT` 是 projectspec 使用的 CCS 路径宏。它可以在命令行中指向随项目携带的 `itb/`，也可以指向另一个布局兼容的独立 ITB 目录。
-`build_radar.sh` 会在本次 CCS 导入前临时绑定这个路径变量，构建结束后恢复原始 projectspec，因此源码文件中不会写入本机的绝对路径。
+## 在 CCS 中导入和构建
 
-```bash
-PEOPLE_ROOT="$(realpath ../mmwk_radars/ti/people_counting_overhead/xwr6843)"
+1. 在 CCS 的 `Window > Preferences > Code Composer Studio > Products` 中确认依赖产品已经安装。
+2. 在 `Window > Preferences > Code Composer Studio > Build > Variables` 中建立类型为 **Path** 的 `ITB_ROOT`，值为本目录的 `xwr6843/itb` 绝对路径。
+3. 选择 `Project > Import CCS Projects`，浏览到 `xwr6843/firmware/overhead`。
+4. 导入 `overhead_3d_people_track_6843_mss.projectspec`。它会同时导入同目录的 DSS 工程。
+5. 检查 DSS 和 MSS 两个项目的 `Properties > Build > Variables`，确认 `ITB_ROOT` 已解析到本目录的 `itb`。
+6. 将活动配置设为 `Release`，先构建 `overhead_3d_people_track_6843_dss`，再构建 `overhead_3d_people_track_6843_mss`。
+7. 构建完成后，MSS 后置步骤会生成 `overhead_3d_people_track_6843_demo.bin`。
 
-ITB_ROOT="$PEOPLE_ROOT/itb" \
-  ./scripts/build_radar.sh \
-  --chip xwr6843 \
-  --project-path "$PEOPLE_ROOT/firmware/overhead" \
-  --project-name overhead_3d_people_track_6843 \
-  --layout dual \
-  --config Release \
-  --artifact-dir "$PEOPLE_ROOT/build/Release"
-```
-
-需要替换 ITB 根目录时，只需修改 `ITB_ROOT`。构建器路径仍遵循 `build_radar.sh` 的既有规则，也可以显式增加 `--builder /path/to/mmwk_build`。
+工程文件通过 `${ITB_ROOT}` 引用 ITB。不要把该变量指向 TI Toolbox 的旧
+`custom_sdk_files` 目录，也不要把本机绝对路径写回 projectspec。
 
 默认推荐的配置文件是 `pt_6843_3d_aop_overhead_3m_radial.cfg`。低带宽和静态保持配置也保留在同一目录中。
 
@@ -49,5 +48,5 @@ ITB_ROOT="$PEOPLE_ROOT/itb" \
 ## 来源和边界
 
 - 应用源码来自 TI Radar Toolbox 4.30.00.06 的 `Industrial_and_Personal_Electronics/People_Tracking/Overhead_3D_People_Tracking/src/6843`。
-- ITB 文件只包含本工程构建闭包，没有复制 Toolbox 的预编译 demo bin 和 HTML 文档。
+- ITB 文件只包含本工程实际构建闭包，没有复制 Toolbox 的预编译 demo bin 和 HTML 文档。
 - TI 源文件中的原始版权和许可说明保持不变。
